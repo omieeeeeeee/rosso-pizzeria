@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Rosso Pizzeria - Authentic Neapolitan wood-fired pizza in Williamsburg, Brooklyn. Family-owned since 2018 with a genuine imported Italian brick oven.">
+    <meta property="og:title" content="Rosso Pizzeria - Authentic Neapolitan Pizza in Williamsburg">
+    <meta property="og:description" content="Brooklyn's only Neapolitan-certified pizzeria with a genuine Italian brick oven. Reserve your table tonight.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=1200&h=630&fit=crop">
+    <title>Rosso Pizzeria - Neapolitan Pizza in Williamsburg, Brooklyn</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700;800&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --terracotta: #C45B28;
+            --cream: #FFF8F0;
+            --olive: #6B7B3A;
+            --warm-brown: #8B4513;
+            --text-dark: #2C2520;
+            --text-light: #6B6258;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: var(--cream);
+            color: var(--text-dark);
+            line-height: 1.8;
+            font-size: 16px;
+            overflow-x: hidden;
+        }
+
+        ::selection {
+            background-color: var(--terracotta);
+            color: white;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background-color: rgba(255, 248, 240, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem 5%;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(196, 91, 40, 0.1);
+        }
+
+        .logo {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--terracotta);
+            text-decoration: none;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            position: relative;
+            transition: color 400ms ease;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--terracotta);
+            transition: width 400ms ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--terracotta);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            background-color: var(--terracotta);
+            color: white !important;
+            padding: 0.7rem 1.8rem;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 400ms ease;
+        }
+
+        .nav-cta::after {
+            display: none;
+        }
+
+        .nav-cta:hover {
+            background-color: var(--olive);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(196, 91, 40, 0.25);
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 8rem 5% 4rem;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        .hero-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255, 248, 240, 0.95) 0%, rgba(255, 248, 240, 0.85) 100%);
+            z-index: 2;
+        }
+
+        .hero-bg img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.4;
+        }
+
+        .floating-ingredient {
+            position: absolute;
+            animation: float 6s ease-in-out infinite;
+            opacity: 0.15;
+            z-index: 1;
+        }
+
+        .floating-ingredient:nth-child(1) {
+            top: 15%;
+            left: 10%;
+            width: 80px;
+            animation-delay: 0s;
+        }
+
+        .floating-ingredient:nth-child(2) {
+            top: 60%;
+            right: 15%;
+            width: 60px;
+            animation-delay: 2s;
+        }
+
+        .floating-ingredient:nth-child(3) {
+            bottom: 20%;
+            left: 20%;
+            width: 70px;
+            animation-delay: 4s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 3;
+            max-width: 700px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background-color: var(--olive);
+            color: white;
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 800ms ease forwards;
+            opacity: 0;
+        }
+
+        .hero h1 {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 4.5rem;
+            font-weight: 700;
+            color: var(--terracotta);
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 800ms ease 200ms forwards;
+            opacity: 0;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: var(--text-light);
+            margin-bottom: 2.5rem;
+            animation: fadeInUp 800ms ease 400ms forwards;
+            opacity: 0;
+        }
+
+        .hero-cta-group {
+            display: flex;
+            gap: 1.5rem;
+            animation: fadeInUp 800ms ease 600ms forwards;
+            opacity: 0;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 400ms cubic-bezier(0.34, 1.56, 0.64, 1);
+            cursor: pointer;
+            border: none;
+            font-size: 1.05rem;
+            font-family: 'Nunito', sans-serif;
+        }
+
+        .btn-primary {
+            background-color: var(--terracotta);
+            color: white;
+            box-shadow: 0 4px 15px rgba(196, 91, 40, 0.2);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--warm-brown);
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 8px 25px rgba(196, 91, 40, 0.35);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--text-dark);
+            border: 2px solid var(--olive);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--olive);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(107, 123, 58, 0.25);
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+        }
+
+        /* Story Section - Editorial Split */
+        .story-section {
+            padding: 5rem 5%;
+            position: relative;
+        }
+
+        .story-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 4rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            align-items: center;
+        }
+
+        .story-image-wrapper {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            height: 600px;
+        }
+
+        .story-image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 800ms ease;
+        }
+
+        .story-image-wrapper:hover img {
+            transform: scale(1.05);
+        }
+
+        .story-badge {
+            position: absolute;
+            bottom: 2rem;
+            right: 2rem;
+            background-color: white;
+            padding: 1.5rem 2rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .story-badge-number {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--terracotta);
+            line-height: 1;
+        }
+
+        .story-badge-text {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-top: 0.3rem;
+        }
+
+        .story-content h2 {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .story-content p {
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .story-highlight {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 12px;
+            border-left: 4px solid var(--terracotta);
+            margin: 2rem 0;
+        }
+
+        .story-highlight-title {
+            font-weight: 700;
+            color: var(--terracotta);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Pizza Showcase - Staggered Grid */
+        .pizza-showcase {
+            padding: 5rem 5%;
+            background-color: white;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 4rem;
+        }
+
+        .section-subtitle {
+            color: var(--olive);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.9rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .section-title {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+        }
+
+        .section-description {
+            color: var(--text-light);
+            font-size: 1.15rem;
+        }
+
+        .pizza-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .pizza-card {
+            background-color: var(--cream);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 400ms ease;
+            cursor: pointer;
+        }
+
+        .pizza-card:nth-child(2) {
+            transform: translateY(2rem);
+        }
+
+        .pizza-card:hover {
+            transform: translateY(-10px) rotate(-1deg);
+            box-shadow: 0 15px 40px rgba(196, 91, 40, 0.2);
+        }
+
+        .pizza-card-image {
+            width: 100%;
+            height: 280px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .pizza-card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 600ms ease;
+        }
+
+        .pizza-card:hover .pizza-card-image img {
+            transform: scale(1.1);
+        }
+
+        .pizza-price {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background-color: white;
+            color: var(--terracotta);
+            font-weight: 700;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-family: 'Quicksand', sans-serif;
+        }
+
+        .pizza-card-content {
+            padding: 1.8rem;
+        }
+
+        .pizza-card-title {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .pizza-card-description {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        /* Oven Section - Full Bleed */
+        .oven-section {
+            position: relative;
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            margin: 5rem 0;
+        }
+
+        .oven-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .oven-bg img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .oven-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(196, 91, 40, 0.85) 0%, rgba(107, 123, 58, 0.75) 100%);
+            z-index: 1;
+        }
+
+        .oven-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            color: white;
+            max-width: 800px;
+            padding: 3rem;
+        }
+
+        .oven-icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .oven-content h2 {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .oven-content p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        /* Experience Section - Bento Grid */
+        .experience-section {
+            padding: 5rem 5%;
+            background-color: var(--cream);
+        }
+
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: repeat(2, 300px);
+            gap: 1.5rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .bento-item {
+            background-color: white;
+            border-radius: 16px;
+            overflow: hidden;
+            position: relative;
+            transition: all 400ms ease;
+        }
+
+        .bento-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        .bento-item:nth-child(1) {
+            grid-column: span 2;
+            grid-row: span 2;
+        }
+
+        .bento-item:nth-child(2) {
+            grid-column: span 2;
+        }
+
+        .bento-item:nth-child(3),
+        .bento-item:nth-child(4) {
+            grid-column: span 1;
+        }
+
+        .bento-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .bento-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 2rem;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.8) 0%, transparent 100%);
+            color: white;
+        }
+
+        .bento-overlay h3 {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .bento-overlay p {
+            font-size: 0.95rem;
+            opacity: 0.9;
+        }
+
+        /* Testimonials - Horizontal Scroll */
+        .testimonials-section {
+            padding: 5rem 0;
+            background-color: white;
+            overflow: hidden;
+        }
+
+        .testimonials-header {
+            padding: 0 5% 3rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .testimonials-scroll {
+            display: flex;
+            gap: 2rem;
+            padding: 0 5%;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+
+        .testimonials-scroll::-webkit-scrollbar {
+            display: none;
+        }
+
+        .testimonial-card {
+            flex: 0 0 400px;
+            background-color: var(--cream);
+            padding: 2.5rem;
+            border-radius: 16px;
+            scroll-snap-align: start;
+            transition: transform 400ms ease;
+        }
+
+        .testimonial-card:hover {
+            transform: scale(1.03);
+        }
+
+        .testimonial-stars {
+            color: var(--terracotta);
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .testimonial-text {
+            font-size: 1.1rem;
+            color: var(--text-dark);
+            margin-bottom: 1.5rem;
+            font-style: italic;
+            line-height: 1.7;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .testimonial-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: var(--olive);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .testimonial-author-info h4 {
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .testimonial-author-info p {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        /* Reservation CTA - Centered Narrow */
+        .reservation-cta {
+            padding: 6rem 5%;
+            background: linear-gradient(135deg, var(--terracotta) 0%, var(--warm-brown) 100%);
+            text-align: center;
+        }
+
+        .reservation-content {
+            max-width: 600px;
+            margin: 0 auto;
+            color: white;
+        }
+
+        .reservation-content h2 {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .reservation-content p {
+            font-size: 1.2rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.95;
+        }
+
+        .btn-white {
+            background-color: white;
+            color: var(--terracotta);
+            font-size: 1.1rem;
+            padding: 1.2rem 3rem;
+        }
+
+        .btn-white:hover {
+            background-color: var(--cream);
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Footer */
+        footer {
+            background-color: #2C2520;
+            color: white;
+            padding: 4rem 5% 2rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            max-width: 1400px;
+            margin: 0 auto 3rem;
+        }
+
+        .footer-about h3 {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1.8rem;
+            color: var(--terracotta);
+            margin-bottom: 1rem;
+        }
+
+        .footer-about p {
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: all 400ms ease;
+        }
+
+        .social-icon:hover {
+            background-color: var(--terracotta);
+            transform: translateY(-3px) scale(1.1);
+        }
+
+        .footer-column h4 {
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: white;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-column a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: color 400ms ease;
+        }
+
+        .footer-column a:hover {
+            color: var(--terracotta);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 2rem;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        /* Scroll Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 800ms ease, transform 800ms ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Mobile Menu */
+        .mobile-menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+
+        .mobile-menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background-color: var(--terracotta);
+            border-radius: 3px;
+            transition: all 400ms ease;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .hero h1 {
+                font-size: 3.5rem;
+            }
+
+            .story-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .pizza-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .pizza-card:nth-child(2) {
+                transform: translateY(0);
+            }
+
+            .bento-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .bento-item:nth-child(1) {
+                grid-column: span 2;
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 73px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 73px);
+                background-color: var(--cream);
+                flex-direction: column;
+                padding: 2rem;
+                gap: 1.5rem;
+                transition: left 400ms ease;
+            }
+
+            .nav-links.active {
+                left: 0;
+            }
+
+            .mobile-menu-toggle {
+                display: flex;
+            }
+
+            .hero {
+                padding: 6rem 5% 3rem;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .hero-cta-group {
+                flex-direction: column;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .pizza-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .bento-grid {
+                grid-template-columns: 1fr;
+                grid-template-rows: repeat(4, 250px);
+            }
+
+            .bento-item:nth-child(1) {
+                grid-column: span 1;
+                grid-row: span 1;
+            }
+
+            .testimonial-card {
+                flex: 0 0 300px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .oven-content h2 {
+                font-size: 2rem;
+            }
+
+            .reservation-content h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="#" class="logo">Rosso Pizzeria</a>
+        <div class="mobile-menu-toggle" id="mobileMenuToggle">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#story">Our Story</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#testimonials">Reviews</a></li>
+            <li><a href="#reserve" class="nav-cta">Reserve Your Table</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section class="hero">
+            <div class="hero-bg">
+                <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=1600&h=1000&fit=crop&q=80" alt="Wood-fired Neapolitan pizza fresh from our Italian brick oven" loading="eager">
+                <svg class="floating-ingredient" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="50" cy="50" r="45" fill="#C45B28" opacity="0.3"/>
+                </svg>
+                <svg class="floating-ingredient" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M50 10 L70 40 L90 50 L70 60 L50 90 L30 60 L10 50 L30 40 Z" fill="#6B7B3A" opacity="0.3"/>
+                </svg>
+                <svg class="floating-ingredient" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="20" y="20" width="60" height="60" rx="10" fill="#C45B28" opacity="0.3"/>
+                </svg>
+            </div>
+            <div class="hero-content">
+                <div class="hero-badge">Neapolitan-Certified Since 2018</div>
+                <h1>Real Naples Pizza in Williamsburg</h1>
+                <p>Brooklyn's only pizzeria with a genuine Italian brick oven. Wood-fired perfection using flour imported from Naples.</p>
+                <div class="hero-cta-group">
+                    <a href="#reserve" class="btn btn-primary">Reserve Your Table</a>
+                    <a href="#menu" class="btn btn-secondary">View Our Pizzas</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="story-section fade-in" id="story">
+            <div class="story-grid">
+                <div class="story-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1571997478779-2adcbbe9ab2f?w=800&h=1000&fit=crop&q=80" alt="Our Neapolitan-certified pizza maker working with traditional techniques" loading="lazy">
+                    <!-- REPLACE: Client photo of pizza maker or oven -->
+                    <div class="story-badge">
+                        <div class="story-badge-number">2018</div>
+                        <div class="story-badge-text">Family-Owned</div>
+                    </div>
+                </div>
+                <div class="story-content">
+                    <h2>Made the Way Nonna Taught Us</h2>
+                    <p>We brought a piece of Naples to Brooklyn. Our family imported a genuine Italian brick oven—the same kind used in pizzerias across Naples for generations. It's not just about heat; it's about tradition.</p>
+                    <p>Every pizza is crafted by our Neapolitan-certified pizzaiolo using flour shipped directly from Naples. The dough ferments for 48 hours, giving it that perfect airy crust with just the right char.</p>
+                    <div class="story-highlight">
+                        <div class="story-highlight-title">The Only One in Williamsburg</div>
+                        <p>We're the neighborhood's only restaurant with an authentic imported Italian brick oven and a Neapolitan-certified pizza maker. That's not marketing—that's commitment to the craft.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="pizza-showcase fade-in" id="menu">
+            <div class="section-header">
+                <div class="section-subtitle">Our Classics</div>
+                <h2 class="section-title">Pizza Done Right</h2>
+                <p class="section-description">Each pizza is a work of art, fired at 900°F for just 90 seconds. Charred crust, melted center, pure flavor.</p>
+            </div>
+            <div class="pizza-grid">
+                <div class="pizza-card">
+                    <div class="pizza-card-image">
+                        <img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=600&h=500&fit=crop&q=80" alt="Classic Margherita pizza with San Marzano tomatoes and buffalo mozzarella" loading="lazy">
+                        <div class="pizza-price">$16</div>
+                    </div>
+                    <div class="pizza-card-content">
+                        <h3 class="pizza-card-title">Margherita Classica</h3>
+                        <p class="pizza-card-description">San Marzano tomatoes, buffalo mozzarella, fresh basil, Neapolitan olive oil</p>
+                    </div>
+                </div>
+                <div class="pizza-card">
+                    <div class="pizza-card-image">
+                        <img src="https://images.unsplash.com/photo-1628840042765-356cda07504e?w=600&h=500&fit=crop&q=80" alt="Diavola pizza with spicy soppressata and Calabrian chili" loading="lazy">
+                        <div class="pizza-price">$19</div>
+                    </div>
+                    <div class="pizza-card-content">
+                        <h3 class="pizza-card-title">Diavola</h3>
+                        <p class="pizza-card-description">Spicy soppressata, fior di latte, Calabrian chili, honey drizzle</p>
+                    </div>
+                </div>
+                <div class="pizza-card">
+                    <div class="pizza-card-image">
+                        <img src="https://images.unsplash.com/photo-1595854341625-f33ee10dbf94?w=600&h=500&fit=crop&q=80" alt="Funghi pizza with wild mushrooms and truffle oil" loading="lazy">
+                        <div class="pizza-price">$21</div>
+                    </div>
+                    <div class="pizza-card-content">
+                        <h3 class="pizza-card-title">Funghi Selvaggi</h3>
+                        <p class="pizza-card-description">Wild mushroom medley, fior di latte, thyme, white truffle oil</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="oven-section fade-in">
+            <div class="oven-bg">
+                <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=1600&h=900&fit=crop&q=80" alt="Our imported Italian brick oven reaching 900 degrees" loading="lazy">
+                <!-- REPLACE: Client photo of actual oven -->
+            </div>
+            <div class="oven-content">
+                <div class="oven-icon">🔥</div>
+                <h2>900° of Pure Tradition</h2>
+                <p>Our Italian brick oven isn't just equipment—it's the heart of everything we do. Imported piece by piece from Naples, it creates the perfect environment for authentic Neapolitan pizza.</p>
+                <a href="#reserve" class="btn btn-white">Taste the Difference Tonight</a>
+            </div>
+        </section>
+
+        <section class="experience-section fade-in" id="experience">
+            <div class="section-header">
+                <div class="section-subtitle">The Rosso Experience</div>
+                <h2 class="section-title">More Than Just Pizza</h2>
+            </div>
+            <div class="bento-grid">
+                <div class="bento-item">
+                    <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=800&h=800&fit=crop&q=80" alt="Warm and inviting interior of Rosso Pizzeria" class="bento-image" loading="lazy">
+                    <!-- REPLACE: Client photo of actual restaurant interior -->
+                    <div class="bento-overlay">
+                        <h3>Cozy Williamsburg Setting</h3>
+                        <p>Perfect for date nights and gatherings with friends</p>
+                    </div>
+                </div>
+                <div class="bento-item">
+                    <img src="https://images.unsplash.com/photo-1516690561799-46d8f74f9abf?w=800&h=400&fit=crop&q=80" alt="Curated Italian wine selection" class="bento-image" loading="lazy">
+                    <div class="bento-overlay">
+                        <h3>Italian Wines</h3>
+                        <p>Hand-selected pairings</p>
+                    </div>
+                </div>
+                <div class="bento-item">
+                    <img src="https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=400&h=400&fit=crop&q=80" alt="Fresh burrata and prosciutto appetizers" class="bento-image" loading="lazy">
+                    <div class="bento-overlay">
+                        <h3>Antipasti</h3>
+                    </div>
+                </div>
+                <div class="bento-item">
+                    <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&h=400&fit=crop&q=80" alt="Homemade tiramisu dessert" class="bento-image" loading="lazy">
+                    <div class="bento-overlay">
+                        <h3>Dolce</h3>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="testimonials-section fade-in" id="testimonials">
+            <div class="testimonials-header">
+                <div class="section-subtitle">What People Say</div>
+                <h2 class="section-title">Brooklyn Loves Rosso</h2>
+            </div>
+            <div class="testimonials-scroll">
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p class="testimonial-text">"Finally, authentic Neapolitan pizza in Brooklyn! The crust is perfectly charred and airy. You can taste the quality of the ingredients. This is the real deal."</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">MW</div>
+                        <div class="testimonial-author-info">
+                            <h4>Michael W.</h4>
+                            <p>Williamsburg Resident</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p class="testimonial-text">"Best date night spot in the neighborhood. The pizza is incredible, but the atmosphere really sets it apart. Warm, intimate, and perfect for special occasions."</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">JL</div>
+                        <div class="testimonial-author-info">
+                            <h4>Jessica L.</h4>
+                            <p>Regular Guest</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p class="testimonial-text">"I've been to Naples. This pizza is legit. The wood-fired oven makes all the difference. The Funghi Selvaggi is my go-to every single time."</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">DK</div>
+                        <div class="testimonial-author-info">
+                            <h4>David K.</h4>
+                            <p>Food Enthusiast</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p class="testimonial-text">"Family-run with heart. You can tell they care about every pizza that comes out of that oven. The attention to detail is unmatched in Williamsburg."</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">SR</div>
+                        <div class="testimonial-author-info">
+                            <h4>Sarah R.</h4>
+                            <p>Brooklyn Foodie</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="reservation-cta" id="reserve">
+            <div class="reservation-content">
+                <h2>Your Table is Waiting</h2>
+                <p>Experience Brooklyn's only authentic Neapolitan pizzeria with a genuine Italian brick oven. Reserve now for tonight.</p>
+                <a href="tel:+17185551234" class="btn btn-white">Call (718) 555-1234 to Reserve</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-about">
+                <h3>Rosso Pizzeria</h3>
+                <p>Brooklyn's authentic Neapolitan pizza experience. Family-owned, wood-fired, unforgettable.</p>
+                <div class="footer-social">
+                    <a href="#" class="social-icon" aria-label="Instagram">📷</a>
+                    <a href="#" class="social-icon" aria-label="Facebook">f</a>
+                    <a href="#" class="social-icon" aria-label="Yelp">Y</a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h4>Visit Us</h4>
+                <ul>
+                    <li>123 Bedford Avenue</li>
+                    <li>Williamsburg, NY 11249</li>
+                    <li>(718) 555-1234</li>
+                    <li>info@rossopizza.com</li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Hours</h4>
+                <ul>
+                    <li>Mon-Thu: 5pm - 10pm</li>
+                    <li>Fri-Sat: 5pm - 11pm</li>
+                    <li>Sunday: 4pm - 9pm</li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Links</h4>
+                <ul>
+                    <li><a href="#menu">Menu</a></li>
+                    <li><a href="#reserve">Reservations</a></li>
+                    <li><a href="#">Catering</a></li>
+                    <li><a href="#">Gift Cards</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Rosso Pizzeria. Crafted with ❤️ in Williamsburg.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        mobileMenuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking a link
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // Scroll Animation Observer
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => {
+                        entry.target.classList.add('visible');
+                    }, index * 100);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Smooth Parallax Effect on Hero
+        let lastScroll = 0;
+        const heroBackground = document.querySelector('.hero-bg');
+        
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const rate = scrolled * 0.5;
+            
+            if (heroBackground && scrolled < window.innerHeight) {
+                heroBackground.style.transform = `translate3d(0, ${rate}px, 0)`;
+            }
+        });
+
+        // Pizza Card 3D Tilt Effect
+        const pizzaCards = document.querySelectorAll('.pizza-card');
+        
+        pizzaCards.forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                
+                const rotateX = (y - centerY) / 20;
+                const rotateY = (centerX - x) / 20;
+                
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-10px)`;
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) translateY(0)';
+            });
+        });
+
+        // Testimonials Auto Scroll
+        const testimonialsScroll = document.querySelector('.testimonials-scroll');
+        let isScrolling = false;
+
+        testimonialsScroll.addEventListener('mouseenter', () => {
+            isScrolling = true;
+        });
+
+        testimonialsScroll.addEventListener('mouseleave', () => {
+            isScrolling = false;
+        });
+
+        // Button Hover Shadow Effect
+        const buttons = document.querySelectorAll('.btn');
+        
+        buttons.forEach(btn => {
+            btn.addEventListener('mouseenter', function() {
+                this.style.transition = 'all 400ms cubic-bezier(0.34, 1.56, 0.64, 1)';
+            });
+        });
+
+        // Navbar Background on Scroll
+        const nav = document.querySelector('nav');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                nav.style.boxShadow = '0 2px 20px rgba(0,0,0,0.1)';
+            } else {
+                nav.style.boxShadow = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
+```
